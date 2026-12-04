@@ -2500,159 +2500,76 @@ function S22_Native() {
 
 // ─── S23d · Product look on migration ──────────────────────────────
 function S23d_ProductLook() {
-  const Target = () => (
-    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/>
-      <path d="M18 6l3-3M21 3h-3v3"/>
-    </svg>
+  const Icon = ({children}) => (
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display: 'block'}}>{children}</svg>
   );
-  const Shield = () => (
-    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-      <path d="m9 12 2 2 4-4"/>
-    </svg>
-  );
-  const Sparkles = () => (
-    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M9 3l1.5 4.5L15 9l-4.5 1.5L9 15l-1.5-4.5L3 9l4.5-1.5z"/>
-      <path d="M18 14l.8 2.4L21 17l-2.2.6L18 20l-.6-2.4L15 17l2.4-.6z"/>
-    </svg>
-  );
-  const Devices = () => (
-    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="2" y="4" width="13" height="9" rx="1.2"/>
-      <path d="M5 17h7"/>
-      <rect x="15.5" y="9" width="5.5" height="11" rx="1"/>
-    </svg>
-  );
-  const Chart = () => (
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3 3v18h18"/>
-      <path d="M7 17l4-5 3 3 5-7"/>
-      <path d="M14 8h3v3"/>
-    </svg>
-  );
-
   const tiles = [
     {
-      color: 'var(--z-accent-green)',
-      tint: 'rgba(63,185,80,0.05)',
-      border: 'rgba(63,185,80,0.35)',
-      icon: <Target />,
+      icon: <Icon><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/><path d="M18 6l3-3M21 3h-3v3"/></Icon>,
       title: 'Strategic product decision',
-      body: 'We chose to keep the user experience consistent so the migration stayed a technical change, not a product reset.',
+      body: <>We chose to keep the user experience consistent so the migration stayed <strong>a technical change, not a product reset.</strong></>,
     },
     {
-      color: 'var(--z-accent-primary)',
-      tint: 'rgba(217,119,87,0.05)',
-      border: 'rgba(217,119,87,0.35)',
-      icon: <Shield />,
+      icon: <Icon><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></Icon>,
       title: 'Why we resisted redesign',
-      body: 'Separating migration from redesign kept success measurable, fit our resource limits, and reduced delivery risk.',
+      body: <>Separating migration from redesign <strong>kept success measurable</strong>, fit our resource limits, and reduced delivery risk.</>,
     },
     {
-      color: 'var(--z-accent-teal)',
-      tint: 'rgba(0,184,212,0.05)',
-      border: 'rgba(0,184,212,0.35)',
-      icon: <Sparkles />,
+      icon: <Icon><path d="M9 3l1.5 4.5L15 9l-4.5 1.5L9 15l-1.5-4.5L3 9l4.5-1.5z"/><path d="M18 14l.8 2.4L21 17l-2.2.6L18 20l-.6-2.4L15 17l2.4-.6z"/></Icon>,
       title: 'Consistency with smart iterations',
-      body: 'We kept the experience familiar while making small, targeted improvements where users already had clear pain points.',
+      body: <>We kept the experience familiar while making <strong>small, targeted improvements</strong> where users already had clear pain points.</>,
     },
     {
-      color: 'var(--z-accent-blue, #4493F8)',
-      tint: 'rgba(68,147,248,0.05)',
-      border: 'rgba(68,147,248,0.35)',
-      icon: <Devices />,
+      icon: <Icon><rect x="2" y="4" width="13" height="9" rx="1.2"/><path d="M5 17h7"/><rect x="15.5" y="9" width="5.5" height="11" rx="1"/></Icon>,
       title: 'Feature parity and platform scope',
-      body: 'From day one, the new foundation had to match legacy features and scale across our full web and native platform landscape.',
+      body: <>From day one, the new foundation had to <strong>match legacy features</strong> and scale across our full web and native platform landscape.</>,
     },
   ];
 
   return (
-    <div className="slide product-look-slide" data-screen-label="07. Product look on migration">
+    <div className="slide product-look-slide" data-screen-label="07. Product look on migration" data-build-max="4">
       <style>{`
-        .product-look-slide .pl-title {
-          font: 700 42px/1.05 Compasse, sans-serif;
-          color: var(--z-text-primary);
-          letter-spacing: -0.015em;
-          margin: 0;
+        .product-look-slide .pl1, .product-look-slide .pl2, .product-look-slide .pl3, .product-look-slide .pl4 {
+          transition: opacity 450ms ease, transform 450ms cubic-bezier(.2,.7,.3,1);
         }
-        .product-look-slide .pl-sub {
-          font: 400 21px/1.45 Compasse, sans-serif;
-          color: var(--z-text-secondary);
-          margin: 20px 0 0;
-          max-width: 1100px;
+        .product-look-slide:not([data-step]) .pl1,
+        .product-look-slide[data-step="0"] .pl1,
+        .product-look-slide:not([data-step]) .pl2,
+        .product-look-slide[data-step="0"] .pl2,
+        .product-look-slide[data-step="1"] .pl2,
+        .product-look-slide:not([data-step]) .pl3,
+        .product-look-slide[data-step="0"] .pl3,
+        .product-look-slide[data-step="1"] .pl3,
+        .product-look-slide[data-step="2"] .pl3,
+        .product-look-slide:not([data-step]) .pl4,
+        .product-look-slide[data-step="0"] .pl4,
+        .product-look-slide[data-step="1"] .pl4,
+        .product-look-slide[data-step="2"] .pl4,
+        .product-look-slide[data-step="3"] .pl4 {
+          opacity: 0;
+          transform: translateY(10px);
         }
-        .product-look-slide .pl-grid {
-          margin-top: 40px;
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 22px;
-        }
-        .product-look-slide .pl-card {
-          border-radius: 8px;
-          padding: 22px 26px;
-          display: grid;
-          grid-template-columns: 72px 1fr;
-          gap: 22px;
-          align-items: start;
-        }
-        .product-look-slide .pl-icon {
-          width: 72px; height: 72px;
-          border-radius: 50%;
-          display: inline-flex; align-items: center; justify-content: center;
-        }
-        .product-look-slide .pl-card-head {
-          font: 800 22px/1.1 Compasse, sans-serif;
-          letter-spacing: -0.005em;
-          padding-bottom: 10px;
-          border-bottom: 1.5px solid currentColor;
-          margin-bottom: 14px;
-        }
-        .product-look-slide .pl-card-body {
-          font: 400 17px/1.45 Compasse, sans-serif;
-          color: var(--z-text-primary);
-          text-wrap: pretty;
-        }
-
-        .product-look-slide .pl-callout {
-          position: absolute;
-          left: 56px; right: 56px;
-          bottom: 100px;
-          padding: 16px 22px;
-          border-radius: 8px;
-          border: 1.5px solid var(--z-accent-blue, #4493F8);
-          background: rgba(68,147,248,0.05);
-          display: grid;
-          grid-template-columns: 64px 1fr;
-          gap: 18px;
-          align-items: center;
-        }
-        .product-look-slide .pl-callout-icon {
-          width: 64px; height: 64px;
-          border-radius: 50%;
-          border: 1.5px solid var(--z-accent-blue, #4493F8);
-          color: var(--z-accent-blue, #4493F8);
-          display: inline-flex; align-items: center; justify-content: center;
-        }
-        .product-look-slide .pl-callout-text {
-          font: 700 17px/1.35 Compasse, sans-serif;
-          color: var(--z-text-primary);
+        @media print {
+          .product-look-slide .pl1, .product-look-slide .pl2, .product-look-slide .pl3, .product-look-slide .pl4 { opacity: 1 !important; transform: none !important; }
         }
       `}</style>
-      <div className="pad" style={{paddingTop: 56, paddingBottom: 90}}>
-        <h2 className="pl-title"><em style={{color: 'var(--z-accent-primary)', fontStyle: 'italic'}}>Product look</em> on migration.</h2>
-        <p className="pl-sub">We deliberately separated technical migration from product redesign: keep the Zattoo experience familiar, improve where it mattered, and preserve existing features.</p>
-
-        <div className="pl-grid">
+      <div className="pad">
+        <div>
+          <div className="eyebrow accent">Migration · Product</div>
+          <h2 className="h-headline" style={{marginTop: 16}}>
+            <em>Product look</em> on migration.
+          </h2>
+          <p className="deck-text" style={{marginTop: 16, maxWidth: 1180}}>
+            We deliberately separated technical migration from product redesign: keep the Zattoo experience familiar, improve where it mattered, and preserve existing features.
+          </p>
+        </div>
+        <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, marginTop: 32}}>
           {tiles.map((t, i) => (
-            <div key={i} className="pl-card" style={{border: `1.5px solid ${t.border}`, background: t.tint}}>
-              <div className="pl-icon" style={{border: `1.5px solid ${t.border}`, color: t.color}}>
-                {t.icon}
-              </div>
+            <div key={i} className={`card card-elevated pl${i + 1}`} style={{padding: '20px 24px', flexDirection: 'row', gap: 20, alignItems: 'flex-start'}}>
+              <div style={{color: 'var(--z-accent-primary)', paddingTop: 2, flexShrink: 0}}>{t.icon}</div>
               <div>
-                <div className="pl-card-head" style={{color: t.color}}>{t.title}</div>
-                <div className="pl-card-body">{t.body}</div>
+                <div className="card-title" style={{margin: '0 0 8px'}}>{t.title}</div>
+                <p className="body-text" style={{fontSize: 16}}>{t.body}</p>
               </div>
             </div>
           ))}
@@ -3288,6 +3205,27 @@ function S23k_TopologyE2E() {
           border: 1.5px solid ${TT_COLORS.platform};
         }
 
+        /* Platform chapters: four columns like the stream teams, one shared scope */
+        .tt-e2e-slide .tte-chapters {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 12px;
+          margin-bottom: 10px;
+        }
+        .tt-e2e-slide .tte-chapter {
+          border-radius: 8px;
+          background: rgba(232,74,107,0.10);
+          padding: 10px 8px;
+          text-align: center;
+        }
+        .tt-e2e-slide .tte-shared-label {
+          font: 800 10px/1 Compasse, sans-serif;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+          text-align: center;
+          color: var(--z-text-tertiary);
+          margin: 2px 0 8px;
+        }
         /* Right column — Enabling */
         .tt-e2e-slide .tte-enabling {
           background: ${TT_COLORS.enabling};
@@ -3339,14 +3277,17 @@ function S23k_TopologyE2E() {
 
             <div className="tte-band complicated">
               <div className="tte-band-title">Platform</div>
-              <div className="tte-band-teams">
+              <div className="tte-chapters">
                 {chapters.map((c, i) => (
-                  <div key={i} className="tte-team" style={{'--tt-team-color': TT_COLORS.complicated}}>
-                    <span className="tte-team-shape rect">{c}</span>
-                    <span className="tte-team-sub">Complicated subsystem</span>
+                  <div key={i} className="tte-chapter">
+                    <div className="tte-team" style={{'--tt-team-color': TT_COLORS.complicated}}>
+                      <span className="tte-team-shape rect">{c}</span>
+                      <span className="tte-team-sub">Complicated subsystem</span>
+                    </div>
                   </div>
                 ))}
               </div>
+              <div className="tte-shared-label">Each chapter, on its platform</div>
               <div className="tte-band-pills">
                 {platform.map((p, i) => <span key={i} className="tte-band-pill">{p}</span>)}
               </div>
@@ -3379,194 +3320,144 @@ function S23k_TopologyE2E() {
 
 // ─── S23i · The journey ────────────────────────────────────────────
 function S23i_Journey() {
-  const StarPeople = () => (
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 3.5l1.1 2.4 2.6.3-1.95 1.85.55 2.6L12 9.5l-2.3 1.15.55-2.6L8.3 6.2l2.6-.3z"/>
-      <circle cx="12" cy="15" r="2.2"/>
-      <path d="M6.5 21c.5-2 2.5-3.5 5.5-3.5s5 1.5 5.5 3.5"/>
-    </svg>
-  );
-  const People = () => (
-    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="9" cy="8" r="2.2"/>
-      <circle cx="15" cy="8" r="2.2"/>
-      <circle cx="12" cy="6" r="2.2"/>
-      <path d="M4 18c1-3 3.5-4 8-4s7 1 8 4"/>
-    </svg>
-  );
-  const Book = () => (
-    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="7" r="2.6"/>
-      <path d="M3 18l9-5 9 5"/>
-      <path d="M3 14v6h18v-6"/>
-      <path d="M7 16v4M17 16v4"/>
-    </svg>
-  );
-  const ChartUp = () => (
-    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="6" cy="14" r="1.5"/>
-      <circle cx="12" cy="14" r="1.5"/>
-      <circle cx="18" cy="14" r="1.5"/>
-      <path d="M3 20h18"/>
-      <path d="M6 13V9M12 13V6M18 13V4l3 2"/>
-    </svg>
-  );
-  const Org = () => (
-    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="9" y="3" width="6" height="5" rx="0.6"/>
-      <rect x="3" y="15" width="6" height="5" rx="0.6"/>
-      <rect x="9" y="15" width="6" height="5" rx="0.6"/>
-      <rect x="15" y="15" width="6" height="5" rx="0.6"/>
-      <path d="M12 8v3M6 11h12M6 11v4M12 11v4M18 11v4"/>
-    </svg>
-  );
-
+  // Timeline in the style of "Backend? Which backend?": one axis, dots on
+  // stems, the current stage's card underneath. Builds one stage per click.
+  // Axis runs Jun 2023 → Dec 2026 (42 months); x is the month offset.
+  const SPAN = 42;
   const stages = [
     {
-      color: 'rgba(217, 119, 87, 0.40)',
-      icon: <People />,
+      m: 1, row: 3,
       date: 'July 2023',
       title: 'The foundation team',
       body: 'We started with one dedicated team of React.js engineers and quickly realized we also needed native expertise, so we used a replacement budget to hire our first React Native expert.',
     },
     {
-      color: 'rgba(217, 119, 87, 0.65)',
-      icon: <Book />,
+      m: 4, row: 2,
       date: 'October 2023',
       title: 'First external expertise',
       body: 'Our first external React Native engineer joined, validated the approach, and helped move the work beyond proof of concept into real feature delivery.',
     },
     {
-      color: 'rgba(217, 119, 87, 0.85)',
-      icon: <ChartUp />,
+      m: 8, row: 1,
       date: 'Early 2024',
       title: 'Scaling the transformation',
       body: 'We expanded the team to 8–9 engineers, added a TV-focused mentorship program, split the work into Luna and Nova, created native bridge support, and added a team for tooling and shared infrastructure.',
     },
     {
-      color: 'var(--z-accent-primary)',
-      icon: <Org />,
+      m: 25, row: 1,
       date: '2025',
       title: 'Stream-aligned organisation',
       body: 'We formed several stream-aligned teams, supported by several complicated subsystem teams and a platform team, creating a delivery model that could scale across products and devices.',
     },
+    {
+      m: 35, row: 1,
+      date: '2026',
+      title: 'Refining as we go',
+      body: 'We kept refining the setup incrementally as new challenges showed up: domain teams owning features end to end, platform chapters keeping the depth on each ecosystem.',
+    },
   ];
+  const years = [
+    {m: 0, label: '2023'},
+    {m: 7, label: '2024'},
+    {m: 19, label: '2025'},
+    {m: 31, label: '2026'},
+  ];
+  const pct = m => `${(m / SPAN) * 100}%`;
+  const N = stages.length;
+
+  // Per-step rules: dots before the current one are past, the current one is now.
+  const rules = [];
+  for (let step = 1; step <= N; step++) {
+    rules.push(`.journey-slide[data-step="${step}"] .jr-fill { width: ${pct(stages[step - 1].m)}; }`);
+    for (let k = 1; k < step; k++) rules.push(`.journey-slide[data-step="${step}"] .jr-dot[data-d="${k}"] { --on: 1; }`);
+    rules.push(`.journey-slide[data-step="${step}"] .jr-dot[data-d="${step}"] { --on: 1; --now: 1; }`);
+    rules.push(`.journey-slide[data-step="${step}"] .jr-card[data-i="${step}"] { opacity: 1; transform: none; transition-delay: 350ms; }`);
+  }
+  rules.push(`.journey-slide:not([data-step]) .jr-card[data-i="0"], .journey-slide[data-step="0"] .jr-card[data-i="0"] { opacity: 1; transform: none; }`);
 
   return (
-    <div className="slide journey-slide" data-screen-label="07. The journey">
+    <div className="slide journey-slide" data-screen-label="07. The journey" data-build-max={N}>
       <style>{`
-        .journey-slide .jr-title {
-          font: 700 42px/1.05 Compasse, sans-serif;
-          color: var(--z-text-primary);
-          letter-spacing: -0.015em;
-          margin: 0;
+        .journey-slide .jr-view { position: absolute; left: 96px; right: 96px; top: 168px; height: 200px; }
+        .journey-slide .jr-axis { position: absolute; left: 0; right: 0; top: 160px; height: 2px; background: var(--z-border-default); }
+        .journey-slide .jr-fill { position: absolute; left: 0; top: 159px; height: 4px; width: 0; background: var(--z-accent-primary); border-radius: 2px; transition: width 1100ms cubic-bezier(.22,.8,.2,1); }
+        .journey-slide .jr-tick { position: absolute; top: 161px; width: 1px; height: 10px; background: var(--z-text-tertiary); }
+        .journey-slide .jr-tick span { position: absolute; top: 18px; left: -2px; font: 700 11px/1 Compasse, sans-serif; letter-spacing: 0.16em; color: var(--z-text-primary); }
+        .journey-slide .jr-dot { --on: 0; --now: 0; position: absolute; top: 161px; width: 0; height: 0; }
+        .journey-slide .jr-dot i {
+          position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; box-sizing: border-box;
+          background: var(--z-surface-base); border: 2px solid var(--z-text-tertiary);
+          transition: background 400ms ease, border-color 400ms ease, box-shadow 400ms ease, transform 400ms ease;
         }
-        .journey-slide .jr-sub {
-          font: 400 19px/1.4 Compasse, sans-serif;
-          color: var(--z-text-secondary);
-          margin: 14px 0 0;
-          max-width: 1080px;
-          text-wrap: pretty;
+        .journey-slide .jr-dot span {
+          position: absolute; left: -1px; bottom: 14px; padding: 0 0 8px 10px;
+          border-left: 1px solid var(--z-text-tertiary);
+          font: 700 14px/1 Compasse, sans-serif; color: var(--z-text-secondary); white-space: nowrap;
+          opacity: 0; transform: translateY(8px);
+          transition: opacity 400ms ease 500ms, transform 400ms ease 500ms, color 300ms ease;
         }
-        .journey-slide .jr-rail {
-          position: relative;
-          margin-top: 40px;
-          padding-top: 28px;
-        }
-        /* Horizontal connecting line */
-        .journey-slide .jr-rail::before {
-          content: '';
-          position: absolute;
-          top: 12px;
-          left: 0;
-          right: 0;
-          height: 3px;
-          background: rgba(255,255,255,0.30);
-          border-radius: 1.5px;
-        }
-        .journey-slide .jr-grid {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 28px;
-        }
+        .journey-slide .jr-dot.r2 span { padding-bottom: 40px; }
+        .journey-slide .jr-dot.r3 span { padding-bottom: 72px; }
+        ${rules.join('\n        ')}
+        .journey-slide .jr-dot i { background: color-mix(in srgb, var(--z-accent-primary) calc(var(--on) * 100%), var(--z-surface-base)); border-color: color-mix(in srgb, var(--z-accent-primary) calc(var(--on) * 100%), var(--z-text-tertiary)); box-shadow: 0 0 0 calc(var(--now) * 7px) color-mix(in srgb, var(--z-accent-primary) 28%, transparent); transform: scale(calc(1 + var(--now) * 0.25)); }
+        .journey-slide .jr-dot span { opacity: var(--on); transform: translateY(calc((1 - var(--on)) * 8px)); color: color-mix(in srgb, var(--z-text-primary) calc(var(--now) * 100%), var(--z-text-secondary)); border-left-color: color-mix(in srgb, var(--z-accent-primary) calc(var(--now) * 100%), var(--z-text-tertiary)); }
+
+        .journey-slide .jr-cards { position: absolute; left: 96px; right: 96px; top: 400px; }
         .journey-slide .jr-card {
-          position: relative;
-          padding: 0;
-          text-align: left;
-        }
-        .journey-slide .jr-dot {
-          position: absolute;
-          top: -23.5px;
-          left: 0;
-          width: 18px; height: 18px;
-          border-radius: 50%;
-          background: currentColor;
-          box-shadow: 0 0 0 4px var(--z-surface-base);
+          position: absolute; left: 0; right: 0; top: 0;
+          display: grid; grid-template-columns: 250px 1fr; gap: 32px; align-items: start;
+          opacity: 0; transform: translateY(8px);
+          transition: opacity 300ms ease, transform 300ms ease;
         }
         .journey-slide .jr-date {
-          font: 700 16px/1 Compasse, sans-serif;
-          letter-spacing: 0.02em;
-          margin-bottom: 14px;
-          padding-bottom: 14px;
-          border-bottom: 1px solid currentColor;
+          font: 800 13px/1.3 Compasse, sans-serif; letter-spacing: 0.2em; text-transform: uppercase;
+          color: var(--z-accent-primary); padding-top: 9px; border-top: 3px solid var(--z-accent-primary);
         }
-        .journey-slide .jr-card-title {
-          font: 800 22px/1.2 Compasse, sans-serif;
-          letter-spacing: -0.01em;
-          margin-bottom: 14px;
-          text-wrap: pretty;
-        }
-        .journey-slide .jr-card-body {
-          font: 400 15px/1.5 Compasse, sans-serif;
-          color: var(--z-text-primary);
-          text-wrap: pretty;
-        }
+        .journey-slide .jr-ctitle { font: 800 32px/1.1 Compasse, sans-serif; letter-spacing: -0.015em; margin: 0 0 10px; color: var(--z-text-primary); text-wrap: balance; }
+        .journey-slide .jr-cbody { font: 400 20px/1.42 Compasse, sans-serif; color: var(--z-text-secondary); margin: 0; max-width: 780px; text-wrap: pretty; }
 
-        .journey-slide .jr-callout {
-          margin-top: 18px;
-          padding: 14px 22px;
-          border-radius: 8px;
-          border: 1.5px solid var(--z-accent-blue, #4493F8);
-          background: rgba(68,147,248,0.05);
-          display: grid;
-          grid-template-columns: 56px 1fr;
-          gap: 18px;
-          align-items: center;
-        }
-        .journey-slide .jr-callout-icon {
-          width: 56px; height: 56px;
-          border-radius: 50%;
-          border: 1.5px solid var(--z-accent-blue, #4493F8);
-          color: var(--z-accent-blue, #4493F8);
-          display: inline-flex; align-items: center; justify-content: center;
-        }
-        .journey-slide .jr-callout-text {
-          font: 700 16px/1.4 Compasse, sans-serif;
-          color: var(--z-text-primary);
-          text-wrap: pretty;
+        @media print {
+          .journey-slide .jr-fill { width: ${pct(stages[N - 1].m)} !important; }
+          .journey-slide .jr-dot { --on: 1 !important; }
+          .journey-slide .jr-card { opacity: 0 !important; }
+          .journey-slide .jr-card[data-i="0"] { opacity: 1 !important; transform: none !important; }
         }
       `}</style>
-      <div className="pad" style={{paddingTop: 44, paddingBottom: 90}}>
-        <div className="eyebrow accent">2023 → 2025</div>
-        <h2 className="jr-title" style={{marginTop: 16}}>The journey.</h2>
-        <p className="jr-sub">The organisation evolved step by step: start small, add expertise, scale with mentorship and platform support, then align teams to product domains.</p>
+      <div className="pad" style={{paddingTop: 44}}>
+        <div className="eyebrow accent">2023 → 2026</div>
+        <h2 className="h-headline" style={{marginTop: 16}}>The <em>journey</em>.</h2>
+      </div>
 
-        <div className="jr-rail">
-          <div className="jr-grid">
-            {stages.map((s, i) => (
-              <div
-                key={i}
-                className="jr-card"
-                style={{color: s.color}}
-              >
-                <span className="jr-dot"></span>
-                <div className="jr-date">{s.date}</div>
-                <div className="jr-card-title">{s.title}</div>
-                <div className="jr-card-body">{s.body}</div>
-              </div>
-            ))}
+      <div className="jr-view">
+        <div className="jr-axis"></div>
+        <div className="jr-fill"></div>
+        {years.map(y => (
+          <div key={y.label} className="jr-tick" style={{left: pct(y.m)}}><span>{y.label}</span></div>
+        ))}
+        {stages.map((s, i) => (
+          <div key={i} className={`jr-dot r${s.row}`} data-d={i + 1} style={{left: pct(s.m)}}>
+            <i></i><span>{s.title}</span>
+          </div>
+        ))}
+      </div>
+
+      <div className="jr-cards">
+        <div className="jr-card" data-i="0">
+          <div className="jr-date">Step by step</div>
+          <div>
+            <div className="jr-ctitle">How the organisation evolved.</div>
+            <p className="jr-cbody">Start small, add expertise, scale with mentorship and platform support, align teams to product domains, then keep refining.</p>
           </div>
         </div>
+        {stages.map((s, i) => (
+          <div key={i} className="jr-card" data-i={i + 1}>
+            <div className="jr-date">{s.date}</div>
+            <div>
+              <div className="jr-ctitle">{s.title}</div>
+              <p className="jr-cbody">{s.body}</p>
+            </div>
+          </div>
+        ))}
       </div>
       <Footer beat="Chapter 07 · Migration in Practice · Org" beatNum={7} />
     </div>
@@ -4690,19 +4581,13 @@ function S28_Verdict() {
             </h2>
           </div>
         </div>
-        <div className="stat-grid" style={{marginTop: 32}}>
+        <div style={{marginTop: 48, display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 64, rowGap: 36}}>
           {stats.map((s, i) => (
-            <div key={i} className="stat" style={{borderTop: '1px solid var(--z-border-default)', paddingTop: 24}}>
-              <div className="stat-num"><em style={s.color ? {color: s.color} : undefined}>{s.num}</em></div>
-              <div className="stat-label" style={{whiteSpace: 'pre-line'}}>{s.label}</div>
+            <div key={i} style={{borderTop: '1px solid var(--z-border-default)', paddingTop: 24, display: 'grid', gridTemplateColumns: '300px 1fr', gap: 20, alignItems: 'center'}}>
+              <div style={{fontWeight: 800, fontSize: 108, lineHeight: 0.9, letterSpacing: '-0.04em', color: s.color}}>{s.num}</div>
+              <div className="body-text" style={{fontSize: 19, lineHeight: 1.35, whiteSpace: 'pre-line'}}>{s.label}</div>
             </div>
           ))}
-        </div>
-        <div style={{marginTop: 32, padding: 28, background: 'var(--z-surface-elevated)', borderRadius: 4}}>
-          <div className="label-tag" style={{color: 'var(--z-accent-primary)'}}>The surprise</div>
-          <div style={{marginTop: 10, fontWeight: 800, fontSize: 24, color: 'var(--z-text-primary)', lineHeight: 1.2}}>
-            Native surface ended up small enough that <em style={{color: 'var(--z-accent-primary)', fontStyle: 'italic'}}>a single engineer can keep all of it in their head.</em>
-          </div>
         </div>
       </div>
       <Footer beat="Chapter 08 · What we learned · Product" beatNum={8} />
@@ -4759,130 +4644,47 @@ function S29b_ProductLearnings() {
     },
   ];
 
+  // Builds one column per click, then the takeaway.
+  const N = cols.length + 1;
+  const hidden = [];
+  for (let k = 1; k <= N; k++) {
+    hidden.push(`.product-learnings-slide:not([data-step]) .plb${k}`);
+    for (let st = 0; st < k; st++) hidden.push(`.product-learnings-slide[data-step="${st}"] .plb${k}`);
+  }
+
   return (
-    <div className="slide product-learnings-slide" data-screen-label="08. Product learnings">
+    <div className="slide product-learnings-slide" data-screen-label="08. Product learnings" data-build-max={N}>
       <style>{`
-        .product-learnings-slide .pl2-title {
-          font: 700 44px/1.05 Compasse, sans-serif;
-          color: var(--z-text-primary);
-          letter-spacing: -0.015em;
-          margin: 12px 0 0;
-        }
-        .product-learnings-slide .pl2-sub {
-          font: 400 20px/1.45 Compasse, sans-serif;
-          color: var(--z-text-secondary);
-          margin: 16px 0 0;
-          max-width: 1100px;
-          text-wrap: pretty;
-        }
-        .product-learnings-slide .pl2-grid {
-          margin-top: 44px;
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 26px;
-        }
-        .product-learnings-slide .pl2-col {
-          display: flex; flex-direction: column;
-        }
-        .product-learnings-slide .pl2-col-head {
-          display: flex; align-items: center;
-          gap: 14px;
-          padding-bottom: 14px;
-          margin-bottom: 20px;
-          border-bottom: 1.5px solid currentColor;
-        }
-        .product-learnings-slide .pl2-col-icon {
-          width: 48px; height: 48px;
-          border-radius: 50%;
-          display: inline-flex; align-items: center; justify-content: center;
-        }
-        .product-learnings-slide .pl2-col-title {
-          font: 800 22px/1 Compasse, sans-serif;
-          letter-spacing: -0.005em;
-        }
-        .product-learnings-slide .pl2-items {
-          display: flex; flex-direction: column;
-          gap: 16px;
-        }
-        .product-learnings-slide .pl2-item {
-          display: grid;
-          grid-template-columns: 14px 1fr;
-          gap: 14px;
-          align-items: flex-start;
-          font: 400 18px/1.45 Compasse, sans-serif;
-          color: var(--z-text-primary);
-          text-wrap: pretty;
-        }
-        .product-learnings-slide .pl2-bullet {
-          width: 10px; height: 10px;
-          border-radius: 50%;
-          background: currentColor;
-          margin-top: 8px;
-        }
-        .product-learnings-slide .pl2-callout {
-          position: absolute;
-          left: 56px; right: 56px;
-          bottom: 92px;
-          padding: 14px 22px;
-          border-radius: 8px;
-          border: 1.5px solid var(--z-accent-blue, #4493F8);
-          background: rgba(68,147,248,0.05);
-          display: grid;
-          grid-template-columns: 40px 1fr;
-          gap: 16px;
-          align-items: center;
-        }
-        .product-learnings-slide .pl2-callout-icon {
-          width: 40px; height: 40px;
-          border-radius: 50%;
-          border: 1.5px solid var(--z-accent-blue, #4493F8);
-          color: var(--z-accent-blue, #4493F8);
-          display: inline-flex; align-items: center; justify-content: center;
-        }
-        .product-learnings-slide .pl2-callout-text {
-          font: 500 17px/1.45 Compasse, sans-serif;
-          color: var(--z-text-primary);
-        }
-        .product-learnings-slide .pl2-callout-text strong {
-          color: var(--z-text-primary);
-          font-weight: 700;
-        }
+        .product-learnings-slide .pl2-grid { margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+        .product-learnings-slide .pl2-col-head { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--z-border-default); }
+        .product-learnings-slide .pl2-col-head svg { color: var(--z-accent-primary); flex-shrink: 0; }
+        .product-learnings-slide .pl2-item { padding: 14px 0; border-bottom: 1px solid var(--z-border-default); font: 700 19px/1.3 Compasse, sans-serif; color: var(--z-text-primary); letter-spacing: -0.005em; text-wrap: pretty; }
+        .product-learnings-slide .pl2-take { margin-top: 32px; padding: 20px 24px; }
+        .product-learnings-slide .pl2-take p { font: 700 20px/1.4 Compasse, sans-serif; margin: 0; color: var(--z-text-inverse); }
+        .product-learnings-slide [class*="plb"] { transition: opacity 450ms ease, transform 450ms cubic-bezier(.2,.7,.3,1); }
+        ${hidden.join(',\n        ')} { opacity: 0; transform: translateY(10px); }
+        @media print { .product-learnings-slide [class*="plb"] { opacity: 1 !important; transform: none !important; } }
       `}</style>
-      <div className="pad" style={{paddingTop: 30, paddingBottom: 80}}>
+      <div className="pad" style={{paddingTop: 44}}>
         <div className="eyebrow accent">Product</div>
-        <h2 className="pl2-title">Product learnings.</h2>
-        <p className="pl2-sub">The win is that we can now move faster.</p>
+        <h2 className="h-headline" style={{marginTop: 16}}>Product <em>learnings</em>.</h2>
+        <p className="deck-text" style={{marginTop: 16}}>The win is that we can now move faster.</p>
 
         <div className="pl2-grid">
           {cols.map((c, i) => (
-            <div key={i} className="pl2-col" style={{color: c.color}}>
+            <div key={i} className={`plb${i + 1}`}>
               <div className="pl2-col-head">
-                <span className="pl2-col-icon" style={{color: c.color, background: 'transparent', border: `1.5px solid ${c.color}`}}>
-                  {c.icon}
-                </span>
-                <span className="pl2-col-title">{c.title}</span>
+                {c.icon}
+                <span className="eyebrow">{c.title}</span>
               </div>
-              <div className="pl2-items">
-                {c.items.map((it, ii) => (
-                  <div key={ii} className="pl2-item">
-                    <span className="pl2-bullet"></span>
-                    <span style={{color: 'var(--z-text-primary)'}}>{it}</span>
-                  </div>
-                ))}
-              </div>
+              {c.items.map((it, ii) => <div key={ii} className="pl2-item">{it}</div>)}
             </div>
           ))}
         </div>
 
-        <div className="pl2-callout">
-          <span className="pl2-callout-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <polygon points="12 2 15 9 22 9 16.5 13.5 18.5 21 12 16.5 5.5 21 7.5 13.5 2 9 9 9"/>
-            </svg>
-          </span>
-          <div className="pl2-callout-text">
-            The product win was not dramatic change for customers — it was <strong>stability, consistency,</strong> and the ability to <strong>move faster</strong> afterward.
-          </div>
+        <div className={`card card-orange pl2-take plb${N}`}>
+          <div className="label-tag">Takeaway</div>
+          <p style={{marginTop: 8}}>The product win was not dramatic change for customers — it was stability, consistency, and the ability to move faster afterward.</p>
         </div>
       </div>
       <Footer beat="Chapter 08 · What we learned · Product" beatNum={8} />
@@ -4902,128 +4704,57 @@ function S29_Decisions() {
     {t: 'Add native experience from the start', d: 'Web React engineers can learn React Native, but platform-specific concerns benefit from engineers with native experience and muscle memory from day one.'},
   ];
 
-  const CheckIcon = () => (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>
-    </svg>
-  );
-  const TrendIcon = () => (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/>
-    </svg>
-  );
-  const BulbIcon = () => (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M9 18h6"/><path d="M10 22h4"/>
-      <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-1 1.5-2.2 1.5-3.5a6 6 0 0 0-12 0c0 1.3.5 2.5 1.5 3.5.8.8 1.3 1.5 1.5 2.5"/>
-    </svg>
-  );
-
-  const Item = ({n, t, d, color}) => (
-    <div style={{display: 'grid', gridTemplateColumns: '44px 1fr', gap: 16, alignItems: 'start'}}>
-      <span style={{
-        width: 44, height: 44,
-        borderRadius: '50%',
-        border: `1.5px solid ${color}`,
-        color,
-        display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-        font: '800 17px/1 Compasse, sans-serif',
-        flexShrink: 0,
-      }}>{n}</span>
+  // Builds one item per click: the three that worked, then the two to push harder.
+  const Item = ({n, t, d, step}) => (
+    <div className={`dec-item dec-b${step}`}>
+      <div className="dec-n">0{n}</div>
       <div>
-        <div style={{font: '800 19px/1.2 Compasse, sans-serif', color: 'var(--z-text-primary)', marginBottom: 8}}>{t}</div>
-        <div style={{font: '400 16px/1.5 Compasse, sans-serif', color: 'var(--z-text-secondary)', textWrap: 'pretty'}}>{d}</div>
+        <div className="dec-t">{t}</div>
+        <p className="body-text dec-d">{d}</p>
       </div>
     </div>
   );
+  const N = worked.length + harder.length;
+  const hidden = [];
+  for (let k = 1; k <= N; k++) {
+    hidden.push(`.decisions-slide:not([data-step]) .dec-b${k}`);
+    for (let st = 0; st < k; st++) hidden.push(`.decisions-slide[data-step="${st}"] .dec-b${k}`);
+  }
 
   return (
-    <div className="slide decisions-slide" data-screen-label="08. Three decisions we’d defend">
+    <div className="slide decisions-slide" data-screen-label="08. Three decisions we’d defend" data-build-max={N}>
       <style>{`
-        .decisions-slide .dec-title {
-          font: 700 44px/1.05 Compasse, sans-serif;
-          color: var(--z-text-primary);
-          letter-spacing: -0.015em;
-          margin: 12px 0 0;
-        }
-        .decisions-slide .dec-grid {
-          margin-top: 36px;
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 24px;
-        }
-        .decisions-slide .dec-col-head {
-          display: flex; align-items: center;
-          gap: 14px;
-          padding-bottom: 14px;
-          margin-bottom: 18px;
-        }
-        .decisions-slide .dec-col-icon {
-          width: 44px; height: 44px;
-          border-radius: 50%;
-          display: inline-flex; align-items: center; justify-content: center;
-        }
-        .decisions-slide .dec-col-title {
-          font: 800 22px/1 Compasse, sans-serif;
-          letter-spacing: -0.005em;
-        }
-        .decisions-slide .dec-items {
-          display: flex; flex-direction: column;
-          gap: 20px;
-        }
-        .decisions-slide .dec-callout {
-          margin-top: 18px;
-          padding: 14px 22px;
-          border-radius: 8px;
-          border: 1.5px solid var(--z-accent-blue, #4493F8);
-          background: rgba(68,147,248,0.05);
-          display: grid;
-          grid-template-columns: 40px 1fr;
-          gap: 16px;
-          align-items: center;
-        }
-        .decisions-slide .dec-callout-icon {
-          width: 40px; height: 40px;
-          border-radius: 50%;
-          border: 1.5px solid var(--z-accent-blue, #4493F8);
-          color: var(--z-accent-blue, #4493F8);
-          display: inline-flex; align-items: center; justify-content: center;
-        }
-        .decisions-slide .dec-callout-text {
-          font: 600 15px/1.4 Compasse, sans-serif;
-          color: var(--z-text-primary);
+        .decisions-slide .dec-grid { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+        .decisions-slide .dec-col-head { padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid var(--z-border-default); }
+        .decisions-slide .dec-item { display: grid; grid-template-columns: 40px 1fr; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--z-border-default); }
+        .decisions-slide .dec-n { font: 800 13px/1 Compasse, sans-serif; letter-spacing: 0.2em; color: var(--z-accent-primary); padding-top: 5px; }
+        .decisions-slide .dec-harder .dec-n { color: var(--z-text-secondary); }
+        .decisions-slide .dec-t { font: 800 19px/1.2 Compasse, sans-serif; color: var(--z-text-primary); margin: 0 0 6px; letter-spacing: -0.01em; }
+        .decisions-slide .dec-d { font-size: 15px; line-height: 1.45; text-wrap: pretty; }
+        .decisions-slide .dec-item { transition: opacity 450ms ease, transform 450ms cubic-bezier(.2,.7,.3,1); }
+        ${hidden.join(',\n        ')} { opacity: 0; transform: translateY(10px); }
+        .decisions-slide .dec-harder .dec-col-head { transition: opacity 450ms ease; }
+        .decisions-slide:not([data-step]) .dec-harder .dec-col-head,
+        ${[0, 1, 2, 3].map(st => `.decisions-slide[data-step="${st}"] .dec-harder .dec-col-head`).join(',\n        ')} { opacity: 0.35; }
+        @media print {
+          .decisions-slide .dec-item, .decisions-slide .dec-harder .dec-col-head { opacity: 1 !important; transform: none !important; }
         }
       `}</style>
-      <div className="pad" style={{paddingTop: 30, paddingBottom: 80}}>
+      <div className="pad" style={{paddingTop: 32}}>
         <div className="eyebrow accent">In hindsight</div>
-        <h2 className="dec-title">Three decisions we&rsquo;d defend without hesitation.</h2>
-        <p style={{font: '400 19px/1.45 Compasse, sans-serif', color: 'var(--z-text-secondary)', margin: '16px 0 0', maxWidth: 1100, textWrap: 'pretty'}}>
+        <h2 className="h-sub" style={{marginTop: 14}}>Three decisions we&rsquo;d <em>defend</em> without hesitation.</h2>
+        <p className="deck-text" style={{marginTop: 12, fontSize: 19, maxWidth: 1080}}>
           The architecture decisions that reduced long-term complexity were worth it. Next time, we would strengthen the foundations earlier.
         </p>
 
         <div className="dec-grid">
           <div>
-            <div className="dec-col-head" style={{borderBottom: `1.5px solid var(--z-accent-green)`}}>
-              <span className="dec-col-icon" style={{color: 'var(--z-accent-green)', background: 'rgba(63,185,80,0.10)', border: '1.5px solid rgba(63,185,80,0.45)'}}>
-                <CheckIcon />
-              </span>
-              <span className="dec-col-title" style={{color: 'var(--z-accent-green)'}}>What worked well</span>
-            </div>
-            <div className="dec-items">
-              {worked.map((it, i) => <Item key={i} n={i + 1} t={it.t} d={it.d} color="var(--z-accent-green)" />)}
-            </div>
+            <div className="dec-col-head eyebrow accent">What worked well</div>
+            {worked.map((it, i) => <Item key={i} n={i + 1} t={it.t} d={it.d} step={i + 1} />)}
           </div>
-
-          <div>
-            <div className="dec-col-head" style={{borderBottom: `1.5px solid var(--z-accent-primary)`}}>
-              <span className="dec-col-icon" style={{color: 'var(--z-accent-primary)', background: 'rgba(217,119,87,0.10)', border: '1.5px solid rgba(217,119,87,0.45)'}}>
-                <TrendIcon />
-              </span>
-              <span className="dec-col-title" style={{color: 'var(--z-accent-primary)'}}>What we&rsquo;d push harder next time</span>
-            </div>
-            <div className="dec-items">
-              {harder.map((it, i) => <Item key={i} n={i + 1} t={it.t} d={it.d} color="var(--z-accent-primary)" />)}
-            </div>
+          <div className="dec-harder">
+            <div className="dec-col-head eyebrow">What we&rsquo;d push harder next time</div>
+            {harder.map((it, i) => <Item key={i} n={i + 1} t={it.t} d={it.d} step={worked.length + i + 1} />)}
           </div>
         </div>
       </div>
@@ -5041,7 +4772,7 @@ function S30_EcosystemLags() {
           <div>
             <div className="eyebrow accent">What we learned · A pattern</div>
             <h2 className="h-headline" style={{marginTop: 16}}>
-              RN treats <em>"iOS"</em> and <em>"Android"</em> as the world. They aren&rsquo;t — <em>they&rsquo;re slices.</em>
+              RN treats <em>"iOS"</em> and <em>"Android"</em> as the world.
             </h2>
           </div>
           <p className="deck-text" style={{paddingBottom: 8}}>
@@ -5071,64 +4802,181 @@ function S30_EcosystemLags() {
   );
 }
 
+// ─── S30b · Amazon joins the React Foundation ──────────────────────
+function S30b_ReactFoundation() {
+  return (
+    <div className="slide rf-slide" data-screen-label="08. Amazon joins the React Foundation" data-build-max="1">
+      <style>{`
+        .rf-slide .rf-wrap { flex: 1; display: grid; grid-template-columns: 1fr 600px; gap: 56px; align-items: center; }
+        .rf-slide .rf-shot { display: flex; flex-direction: column; gap: 16px; }
+        .rf-slide .rf-browser { border-radius: 10px; overflow: hidden; background: var(--z-surface-elevated); box-shadow: 0 24px 60px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.06); }
+        .rf-slide .rf-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; }
+        .rf-slide .rf-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3a3a; }
+        .rf-slide .rf-url { flex: 1; margin-left: 12px; text-align: center; font: 600 11px/1 Compasse, sans-serif; letter-spacing: 0.04em; color: var(--z-text-secondary); background: var(--z-surface-base); padding: 6px 12px; border-radius: 4px; margin-right: 46px; }
+        .rf-slide .rf-browser img { display: block; width: 100%; }
+        .rf-slide .rf-members { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.06); }
+        .rf-slide .rf-members img { display: block; width: 100%; }
+        .rf-slide .rf-ring { position: absolute; left: 28.5%; top: 3%; width: 15%; height: 38%; border: 2px solid var(--z-accent-primary); border-radius: 6px; box-shadow: 0 0 0 6px color-mix(in srgb, var(--z-accent-primary) 18%, transparent); }
+        .rf-slide .rf-late { transition: opacity 500ms ease, transform 500ms cubic-bezier(.2,.7,.3,1); }
+        .rf-slide:not([data-step]) .rf-late, .rf-slide[data-step="0"] .rf-late { opacity: 0; transform: translateY(10px); }
+        @media print { .rf-slide .rf-late { opacity: 1 !important; transform: none !important; } }
+      `}</style>
+      <div className="pad" style={{paddingTop: 40, paddingBottom: 110}}>
+        <div className="rf-wrap">
+          <div>
+            <div className="eyebrow accent">What we learned · The ecosystem</div>
+            <h2 className="h-headline" style={{marginTop: 18}}>
+              Amazon joined the <em>React Foundation.</em>
+            </h2>
+            <p className="deck-text rf-late" style={{marginTop: 28, fontSize: 26, lineHeight: 1.3, color: 'var(--z-text-primary)', fontWeight: 700}}>
+              To evolve <em style={{color: 'var(--z-accent-primary)', fontStyle: 'italic'}}>React Native.</em>
+            </p>
+          </div>
+          <div className="rf-shot">
+            <div className="rf-browser">
+              <div className="rf-bar"><i></i><i></i><i></i><span className="rf-url">react.foundation</span></div>
+              <img src="assets/react-foundation/hero.jpg" alt="The React Foundation website: Building the future of React, together." />
+            </div>
+            <div className="rf-members rf-late">
+              <img src="assets/react-foundation/members.jpg" alt="React Foundation members: Meta, Amazon, Microsoft, Huawei, Software Mansion, Expo, Callstack, Vercel." />
+              <span className="rf-ring"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <Footer beat="Chapter 08 · What we learned · Ecosystem" beatNum={8} />
+    </div>
+  );
+}
+
 // ─── S33 · Roadmap (where we are now) ───────────────────────────────
 function S33_Roadmap() {
+  // Same timeline as "The journey" (slide 39), in status colours:
+  // live = green, rolling out = orange, starting = yellow. One stage per click.
+  // Axis runs Jul 2025 → Apr 2027 (21 months; Jan 2026 = 6, Jan 2027 = 18); m is the month offset.
+  const SPAN = 21;
+  const LIVE = 'var(--z-accent-green)', ROLL = 'var(--z-accent-primary)', START = '#F5C046';
+  const stages = [
+    {m: 2, row: 3, c: LIVE, status: 'Live', date: 'Sep 2025', title: 'Android TV', body: 'First React Native production app.'},
+    {m: 3, row: 2, c: LIVE, status: 'Live', date: 'Oct 2025', title: 'Amazon Vega', body: 'Pilot-partner commitment fulfilled.'},
+    {m: 9, row: 1, c: LIVE, status: 'Live', date: 'Apr 2026', title: 'Amazon Fire OS', body: 'Existing Fire TV install base.'},
+    {m: 15, row: 3, c: LIVE, status: 'Live', date: 'Oct 2026', title: 'Apple tvOS', body: 'Released for Zattoo.'},
+    {m: 16.6, row: 2, c: ROLL, status: 'Rolling out', date: 'Now', title: 'Web TV', body: 'webOS, Tizen, Vidaa.'},
+    {m: 17.5, row: 1, c: START, status: 'Starting', date: 'Dec 2026', title: 'Mobile', body: 'Next on the same codebase.'},
+  ];
+  const years = [{m: 6, label: '2026'}, {m: 18, label: '2027'}];
+  const pct = m => `${(m / SPAN) * 100}%`;
+  const N = stages.length;
+
+  const rules = [];
+  for (let step = 1; step <= N; step++) {
+    rules.push(`.roadmap-slide[data-step="${step}"] .rm-fill { clip-path: inset(0 ${100 - (stages[step - 1].m / SPAN) * 100}% 0 0 round 3px); }`);
+    for (let k = 1; k < step; k++) rules.push(`.roadmap-slide[data-step="${step}"] .rm-dot[data-d="${k}"] { --on: 1; }`);
+    rules.push(`.roadmap-slide[data-step="${step}"] .rm-dot[data-d="${step}"] { --on: 1; --now: 1; }`);
+    rules.push(`.roadmap-slide[data-step="${step}"] .rm-card[data-i="${step}"] { opacity: 1; transform: none; transition-delay: 350ms; }`);
+  }
+  rules.push(`.roadmap-slide:not([data-step]) .rm-card[data-i="0"], .roadmap-slide[data-step="0"] .rm-card[data-i="0"] { opacity: 1; transform: none; }`);
+
   return (
-    <div className="slide" data-screen-label="09. Roadmap">
-      <div className="pad">
-        <div className="two-col-head">
+    <div className="slide roadmap-slide" data-screen-label="09. Roadmap" data-build-max={N}>
+      <style>{`
+        .roadmap-slide .rm-view { position: absolute; left: 96px; right: 96px; top: 168px; height: 200px; }
+        .roadmap-slide .rm-axis { position: absolute; left: 0; right: 0; top: 160px; height: 2px; background: var(--z-border-default); }
+        .roadmap-slide .rm-future { position: absolute; left: ${pct(16.6)}; right: 0; top: 160px; height: 2px; background: repeating-linear-gradient(90deg, rgba(245,192,70,0.55) 0 6px, transparent 6px 12px); }
+        .roadmap-slide .rm-fill {
+          position: absolute; left: 0; right: 0; top: 158px; height: 6px; border-radius: 3px;
+          background: linear-gradient(90deg, var(--z-accent-green) 0%, var(--z-accent-green) ${(15.3 / SPAN) * 100}%, var(--z-accent-primary) ${(16.6 / SPAN) * 100}%, #F5C046 ${(17.5 / SPAN) * 100}%);
+          filter: drop-shadow(0 0 8px color-mix(in srgb, var(--z-accent-green) 45%, transparent));
+          clip-path: inset(0 100% 0 0 round 3px);
+          transition: clip-path 1100ms cubic-bezier(.22,.8,.2,1);
+        }
+        .roadmap-slide .rm-tick { position: absolute; top: 161px; width: 1px; height: 10px; background: var(--z-text-tertiary); }
+        .roadmap-slide .rm-tick span { position: absolute; top: 18px; left: -2px; font: 700 11px/1 Compasse, sans-serif; letter-spacing: 0.16em; color: var(--z-text-primary); }
+        .roadmap-slide .rm-dot { --on: 0; --now: 0; position: absolute; top: 161px; width: 0; height: 0; }
+        .roadmap-slide .rm-dot i {
+          position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; box-sizing: border-box;
+          background: color-mix(in srgb, var(--c) calc(var(--on) * 100%), var(--z-surface-base));
+          border: 2px solid color-mix(in srgb, var(--c) calc(var(--on) * 100%), var(--z-text-tertiary));
+          box-shadow: 0 0 0 calc(var(--now) * 8px) color-mix(in srgb, var(--c) 30%, transparent), 0 0 calc(var(--on) * 16px) color-mix(in srgb, var(--c) 60%, transparent);
+          transform: scale(calc(1 + var(--now) * 0.3));
+          transition: background 400ms ease, border-color 400ms ease, box-shadow 400ms ease, transform 400ms ease;
+        }
+        .roadmap-slide .rm-dot span {
+          position: absolute; left: -1px; bottom: 16px; padding: 0 0 8px 10px;
+          border-left: 2px solid color-mix(in srgb, var(--c) calc(var(--on) * 100%), var(--z-text-tertiary));
+          font: 800 15px/1 Compasse, sans-serif; white-space: nowrap;
+          color: color-mix(in srgb, var(--c) calc(var(--now) * 100%), var(--z-text-primary));
+          opacity: var(--on); transform: translateY(calc((1 - var(--on)) * 8px));
+          transition: opacity 400ms ease 500ms, transform 400ms ease 500ms, color 300ms ease;
+        }
+        .roadmap-slide .rm-dot.r2 span { padding-bottom: 40px; }
+        .roadmap-slide .rm-dot.r3 span { padding-bottom: 72px; }
+        ${rules.join('\n        ')}
+
+        .roadmap-slide .rm-cards { position: absolute; left: 96px; right: 96px; top: 400px; }
+        .roadmap-slide .rm-card {
+          position: absolute; left: 0; right: 0; top: 0;
+          display: grid; grid-template-columns: 250px 1fr; gap: 32px; align-items: start;
+          opacity: 0; transform: translateY(8px);
+          transition: opacity 300ms ease, transform 300ms ease;
+        }
+        .roadmap-slide .rm-date {
+          font: 800 13px/1.3 Compasse, sans-serif; letter-spacing: 0.2em; text-transform: uppercase;
+          color: var(--c); padding-top: 9px; border-top: 3px solid var(--c);
+        }
+        .roadmap-slide .rm-chip {
+          display: inline-block; margin-top: 12px; padding: 5px 10px; border-radius: 999px;
+          font: 800 11px/1 Compasse, sans-serif; letter-spacing: 0.16em; text-transform: uppercase;
+          color: var(--z-text-inverse, #1a1a1a); background: var(--c);
+        }
+        .roadmap-slide .rm-ctitle { font: 800 44px/1.05 Compasse, sans-serif; letter-spacing: -0.02em; margin: 0 0 10px; color: var(--c); }
+        .roadmap-slide .rm-cbody { font: 400 22px/1.42 Compasse, sans-serif; color: var(--z-text-secondary); margin: 0; max-width: 760px; }
+
+        @media print {
+          .roadmap-slide .rm-fill { clip-path: inset(0 ${100 - (stages[N - 1].m / SPAN) * 100}% 0 0) !important; }
+          .roadmap-slide .rm-dot { --on: 1 !important; }
+          .roadmap-slide .rm-card { opacity: 0 !important; }
+          .roadmap-slide .rm-card[data-i="0"] { opacity: 1 !important; transform: none !important; }
+        }
+      `}</style>
+      <div className="pad" style={{paddingTop: 44}}>
+        <div className="eyebrow accent">Production reality</div>
+        <h2 className="h-headline" style={{marginTop: 16}}>From vision to <em>operational reality.</em></h2>
+      </div>
+
+      <div className="rm-view">
+        <div className="rm-axis"></div>
+        <div className="rm-future"></div>
+        <div className="rm-fill"></div>
+        {years.map(y => (
+          <div key={y.label} className="rm-tick" style={{left: pct(y.m)}}><span>{y.label}</span></div>
+        ))}
+        {stages.map((s, i) => (
+          <div key={i} className={`rm-dot r${s.row}`} data-d={i + 1} style={{left: pct(s.m), '--c': s.c}}>
+            <i></i><span>{s.title}</span>
+          </div>
+        ))}
+      </div>
+
+      <div className="rm-cards">
+        <div className="rm-card" data-i="0" style={{'--c': 'var(--z-accent-primary)'}}>
+          <div className="rm-date">Where we are now</div>
           <div>
-            <div className="eyebrow accent">Production reality</div>
-            <h2 className="h-headline" style={{marginTop: 16}}>
-              From vision to <em>operational reality.</em>
-            </h2>
-          </div>
-          <p className="deck-text" style={{paddingBottom: 8}}>
-            What began as Amazon&rsquo;s mysterious invitation has become Zattoo&rsquo;s operational reality.
-          </p>
-        </div>
-        <div className="timeline" style={{['--cols']: 6, marginTop: 32}}>
-          <div className="tnode live">
-            <div className="tdate">Sep 2025 · Live</div>
-            <div className="ttitle t-teal">Android TV</div>
-            <div className="tnote">First RN production app.</div>
-          </div>
-          <div className="tnode live">
-            <div className="tdate">Oct 2025 · Live</div>
-            <div className="ttitle t-teal">Amazon Vega</div>
-            <div className="tnote">Pilot-partner commitment fulfilled.</div>
-          </div>
-          <div className="tnode live">
-            <div className="tdate">Apr 2026 · Live</div>
-            <div className="ttitle t-teal">Amazon Fire OS</div>
-            <div className="tnote">Existing Fire TV install base.</div>
-          </div>
-          <div className="tnode now beta">
-            <div className="tdate">Jun 2026 · Beta</div>
-            <div className="ttitle t-accent">Apple tvOS</div>
-            <div className="tnote">Plus active dev: Samsung, LG, Panasonic, Vidaa.</div>
-          </div>
-          <div className="tnode now dev">
-            <div className="tdate">Fall 2026 · In dev</div>
-            <div className="ttitle t-accent">Web TV</div>
-            <div className="tnote">webOS, Tizen, Vidaa.</div>
-          </div>
-          <div className="tnode">
-            <div className="tdate">Next</div>
-            <div className="ttitle">Web &amp; Mobile</div>
-            <div className="tnote">Responsive strategy.</div>
+            <p className="rm-cbody" style={{fontSize: 26, color: 'var(--z-text-primary)', fontWeight: 700, lineHeight: 1.3}}>What began as Amazon&rsquo;s mysterious invitation has become Zattoo&rsquo;s operational reality.</p>
           </div>
         </div>
-        <div style={{marginTop: 48, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16}}>
-          <div className="card card-elevated" style={{padding: 24}}>
-            <div className="card-num">The 80% rule</div>
-            <p className="body-text" style={{marginTop: 8, fontSize: 16}}>Not aiming for 100% reuse between big screen and mobile. <strong>80% shared, 20% platform-specific where UX demands it.</strong> Pragmatic over pure.</p>
+        {stages.map((s, i) => (
+          <div key={i} className="rm-card" data-i={i + 1} style={{'--c': s.c}}>
+            <div>
+              <div className="rm-date">{s.date}</div>
+              <span className="rm-chip">{s.status}</span>
+            </div>
+            <div>
+              <div className="rm-ctitle">{s.title}</div>
+              <p className="rm-cbody">{s.body}</p>
+            </div>
           </div>
-          <div className="card card-elevated" style={{padding: 24}}>
-            <div className="card-num">Continuous evolution</div>
-            <p className="body-text" style={{marginTop: 8, fontSize: 16}}>The squad+chapter model evolves as our platform footprint grows. <strong>Annual review of org design.</strong></p>
-          </div>
-        </div>
+        ))}
       </div>
       <Footer beat="Chapter 09 · Where we are now" beatNum={9} />
     </div>
@@ -5258,5 +5106,5 @@ Object.assign(window, {
   S03_Everywhere, S04_Moments, S05_Niche, S06_Matrix, S08_Quote, S09_Duplication, S10_PWA, S11_Candidates,
   S13_NDA, S14_WhyMatters, S15_SWOT, S16_StrategicImportance, S23c_OneCodebase, S17_PoC, S17b_PoCScreens, S18_Signal, S18b_RIF,
   S20_Monorepo, S21_Overrides, S22_Native, S23_Domains, S23b_Ownership, S23d_ProductLook, S23f_SmartIteration, S23e_BetaFeedback, S23g_TransformingOrg, S23h_TeamTopologies, S23i_Journey, S23i2_OneTeam, S23i3_TwoTeams, S23j_TopologyInterim, S23k_TopologyE2E, S24_VegaWeb,
-  S28_Verdict, S29_Decisions, S29b_ProductLearnings, S30_EcosystemLags, S33_Roadmap, S34_AmazonFeature,
+  S28_Verdict, S29_Decisions, S29b_ProductLearnings, S30_EcosystemLags, S30b_ReactFoundation, S33_Roadmap, S34_AmazonFeature,
 });
