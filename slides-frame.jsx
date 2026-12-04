@@ -308,7 +308,7 @@ function SummitClosing() {
             close.
           </h1>
           <p className="cover-lede" style={{maxWidth: 920}}>
-            Apple. Android. Web. <em>Vega.</em> One codebase, four platforms, and a teams that can move across all of them.
+            Apple. Android. Web. <em>Vega.</em> One codebase, four platforms, and teams that can move across all of them.
           </p>
         </div>
         <div className="cover-footer">

@@ -181,7 +181,7 @@ function S19b_VegaFirstBoot() {
         .vega-memo-slide .vega-memo-pad {
           position: relative;
           z-index: 1;
-          padding: 80px 80px 90px;
+          padding: 80px 80px 90px 96px;
           height: 100%; box-sizing: border-box;
           display: flex; flex-direction: column;
           justify-content: center;
@@ -295,7 +295,7 @@ function S22b_TestSuite() {
     <div className="slide tests-slide" data-screen-label="07. One test suite" data-build-max="4">
       <style>{`
         .tests-slide .tests-title {
-          font: 700 36px/1.05 Compasse, sans-serif;
+          font: 800 36px/1.05 Compasse, sans-serif;
           color: var(--z-text-primary);
           letter-spacing: -0.015em;
           margin: 8px 0 0;
@@ -470,7 +470,7 @@ function S03_Everywhere() {
   return (
     <div className="slide" data-screen-label="01. The Product">
       <div style={{display: 'grid', gridTemplateColumns: '1fr 1.35fr', height: '100%', gap: 0}}>
-        <div style={{padding: '120px 64px 80px 80px', display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
+        <div style={{padding: '120px 64px 80px 96px', display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
           <div style={{width: 56, height: 3, background: 'var(--z-accent-primary)', marginBottom: 28}}></div>
           <h1 style={{font: '700 64px/1.05 Compasse, sans-serif', color: 'var(--z-text-primary)', margin: 0, letterSpacing: '-0.02em'}}>
             The Product<span style={{color: 'var(--z-accent-primary)'}}>.</span>
@@ -530,7 +530,7 @@ function S04_Moments() {
           overflow: hidden;
         }
         .moments-slide .moments-pad {
-          padding: 56px 64px 56px;
+          padding: 56px 64px 56px 96px;
           display: grid;
           grid-template-columns: 1fr 1fr;
           gap: 32px;
@@ -545,7 +545,7 @@ function S04_Moments() {
           padding-bottom: 60px; /* clear footer */
         }
         .moments-slide .moments-headline {
-          font: 700 44px/1.05 Compasse, sans-serif;
+          font: 800 44px/1.05 Compasse, sans-serif;
           color: var(--z-text-primary);
           margin: 12px 0 0; letter-spacing: -0.015em;
           text-wrap: pretty;
@@ -1009,7 +1009,7 @@ function S05_Niche() {
     <div className="slide niche-slide" data-screen-label="02. Niche expertise" data-build-max="2">
       <style>{`
         .niche-slide .niche-pad {
-          padding: 48px 60px 90px;
+          padding: 48px 60px 90px 96px;
           height: 100%; box-sizing: border-box;
           display: flex; flex-direction: column;
         }
@@ -1340,8 +1340,8 @@ function S09_Duplication() {
       <div className="pad" style={{paddingTop: 40, paddingBottom: 70}}>
         <div>
           <div className="eyebrow accent" style={{marginBottom: 12}}>Organisation</div>
-          <h2 style={{font: '700 42px/1.05 Compasse, sans-serif', color: 'var(--z-text-primary)', margin: 0, letterSpacing: '-0.015em'}}>
-            Platform-centric development: <em style={{color: 'var(--z-accent-red)', fontStyle: 'italic'}}>high duplication.</em>
+          <h2 style={{font: '800 42px/1.05 Compasse, sans-serif', color: 'var(--z-text-primary)', margin: 0, letterSpacing: '-0.015em'}}>
+            Platform-centric development: <em style={{color: 'var(--z-accent-primary)', fontStyle: 'italic'}}>high duplication.</em>
           </h2>
           <p style={{font: '400 18px/1.4 Compasse, sans-serif', color: 'var(--z-text-secondary)', marginTop: 10, marginBottom: 0}}>
             Each platform has its own app logic, tests, technology, and team.
@@ -1430,17 +1430,16 @@ function S09_Duplication() {
         {/* Bottom callout */}
         <div style={{
           position: 'absolute',
-          left: 56, right: 56,
+          left: 96, right: 96,
           bottom: 100,
           padding: '14px 18px',
-          background: 'rgba(248,81,73,0.10)',
-          border: '1px solid rgba(248,81,73,0.25)',
+          background: 'var(--z-accent-primary)',
           borderRadius: 4,
           display: 'flex', alignItems: 'center', gap: 16,
         }}>
           <span style={{
             width: 36, height: 36, borderRadius: 36,
-            background: 'var(--z-accent-red)',
+            background: 'rgba(26,26,26,0.85)',
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
             flexShrink: 0,
           }}>
@@ -1448,7 +1447,7 @@ function S09_Duplication() {
               <path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 18l9 5 9-5"/>
             </svg>
           </span>
-          <div style={{font: '600 16px/1.35 Compasse, sans-serif', color: 'var(--z-text-primary)'}}>
+          <div style={{font: '600 17px/1.35 Compasse, sans-serif', color: 'var(--z-text-inverse)'}}>
             <strong>15 people in a planning meeting</strong> just to align one feature. That was the cost of different <em style={{fontStyle: 'italic'}}>"companies"</em> trying to ship one product.
           </div>
         </div>
@@ -1502,7 +1501,7 @@ function S10_PWA() {
     <div className="slide pwa-slide" data-screen-label="03. PWA 2019–2020" data-build-max="3">
       <style>{`
         .pwa-slide .pwa-title {
-          font: 700 36px/1.05 Compasse, sans-serif;
+          font: 800 36px/1.05 Compasse, sans-serif;
           color: var(--z-text-primary);
           letter-spacing: -0.015em;
           margin: 8px 0 0;
@@ -1713,7 +1712,7 @@ function S11_Candidates() {
     <div className="slide candidates-slide" data-screen-label="03. Cross-platform candidates" data-build-max="3">
       <style>{`
         .candidates-slide .cand-title {
-          font: 700 36px/1.05 Compasse, sans-serif;
+          font: 800 36px/1.05 Compasse, sans-serif;
           color: var(--z-text-primary);
           letter-spacing: -0.015em;
           margin: 8px 0 0;
@@ -1964,7 +1963,7 @@ function S15_SWOT() {
     <div className="slide swot-slide" data-screen-label="04. React Native SWOT" data-build-max="4">
       <style>{`
         .swot-slide .swot-title {
-          font: 700 36px/1.05 Compasse, sans-serif;
+          font: 800 36px/1.05 Compasse, sans-serif;
           color: var(--z-text-primary);
           letter-spacing: -0.015em;
           margin: 8px 0 0;
@@ -2228,7 +2227,7 @@ function S17b_PoCScreens() {
     <div className="slide poc-screens-slide" data-screen-label="05. PoC visual proof">
       <style>{`
         .poc-screens-slide .poc-title {
-          font: 700 36px/1.05 Compasse, sans-serif;
+          font: 800 36px/1.05 Compasse, sans-serif;
           color: var(--z-text-primary);
           letter-spacing: -0.015em;
           margin: 24px 0 0;
@@ -2297,7 +2296,7 @@ function S17b_PoCScreens() {
               <div className="poc-cap">{s.caption}</div>
               <div className="poc-window">
                 <div className="poc-screen">
-                  <img src={s.img} alt={s.label} />
+                  <img src={s.img} alt={s.label} style={{filter: 'brightness(0.85)'}} />
                 </div>
               </div>
             </div>
@@ -2410,7 +2409,7 @@ function S21_Overrides() {
   return (
     <div className="slide" data-screen-label="07. Build-time overrides">
       <div className="pad">
-        <div className="two-col-head">
+        <div className="two-col-head" style={{marginBottom: 28}}>
           <div>
             <div className="eyebrow accent">Migration · The spine of the project</div>
             <h2 className="h-headline" style={{marginTop: 16}}>
@@ -2631,7 +2630,7 @@ function S23i3_TwoTeams() {
     <div className="slide two-teams-slide" data-screen-label="07. Two teams · 2024">
       <style>{`
         .two-teams-slide .tt2-title {
-          font: 700 42px/1.05 Compasse, sans-serif;
+          font: 800 42px/1.05 Compasse, sans-serif;
           color: var(--z-text-primary);
           letter-spacing: -0.015em;
           margin: 12px 0 0;
@@ -2746,7 +2745,7 @@ function S23i2_OneTeam() {
     <div className="slide one-team-slide" data-screen-label="07. One UTV team · 2023">
       <style>{`
         .one-team-slide .ot-title {
-          font: 700 42px/1.05 Compasse, sans-serif;
+          font: 800 42px/1.05 Compasse, sans-serif;
           color: var(--z-text-primary);
           letter-spacing: -0.015em;
           margin: 12px 0 0;
@@ -2872,7 +2871,7 @@ function S23j_TopologyInterim() {
     <div className="slide tt-int-slide" data-screen-label="07. Topology in practice · 2024–25">
       <style>{`
         .tt-int-slide .tti-title {
-          font: 700 42px/1.05 Compasse, sans-serif;
+          font: 800 42px/1.05 Compasse, sans-serif;
           color: var(--z-text-primary);
           letter-spacing: -0.015em;
           margin: 0;
@@ -3075,10 +3074,10 @@ function S23k_TopologyE2E() {
   const frontend = ['Configuration infrastructure', 'CI/CD software and hardware', 'Test infrastructure', 'App architecture', 'Release tooling'];
 
   return (
-    <div className="slide tt-e2e-slide" data-screen-label="07. Vertical E2E ownership · 2026">
+    <div className="slide tt-e2e-slide" data-screen-label="07. Vertical E2E ownership · 2026" data-build-max="4">
       <style>{`
         .tt-e2e-slide .tte-title {
-          font: 700 32px/1.05 Compasse, sans-serif;
+          font: 800 32px/1.05 Compasse, sans-serif;
           color: var(--z-text-primary);
           letter-spacing: -0.015em;
           margin: 8px 0 0;
@@ -3131,10 +3130,11 @@ function S23k_TopologyE2E() {
         }
         .tt-e2e-slide .tte-pill {
           display: inline-block;
-          padding: 4px 12px;
+          padding: 5px 12px;
           border: 1.5px solid ${TT_COLORS.stream};
+          background: rgba(245,192,70,0.12);
           border-radius: 0;
-          font: 600 12px/1.2 Compasse, sans-serif;
+          font: 700 14px/1.2 Compasse, sans-serif;
           color: var(--z-text-primary);
         }
 
@@ -3145,11 +3145,11 @@ function S23k_TopologyE2E() {
           gap: 2px;
         }
         .tt-e2e-slide .tte-team-shape {
-          padding: 5px 14px;
+          padding: 6px 14px;
           border-radius: 0;
           background: var(--tt-team-color);
           color: #1a1a1a;
-          font: 800 12px/1.2 Compasse, sans-serif;
+          font: 800 15px/1.2 Compasse, sans-serif;
           letter-spacing: -0.005em;
         }
         .tt-e2e-slide .tte-team-shape.rect {
@@ -3193,16 +3193,18 @@ function S23k_TopologyE2E() {
           gap: 6px;
         }
         .tt-e2e-slide .tte-band-pill {
-          padding: 4px 12px;
+          padding: 5px 12px;
           border-radius: 0;
-          font: 600 12px/1.2 Compasse, sans-serif;
+          font: 700 14px/1.2 Compasse, sans-serif;
           color: var(--z-text-primary);
         }
         .tt-e2e-slide .tte-band.complicated .tte-band-pill {
           border: 1.5px solid ${TT_COLORS.complicated};
+          background: rgba(232,74,107,0.12);
         }
         .tt-e2e-slide .tte-band.frontend .tte-band-pill {
           border: 1.5px solid ${TT_COLORS.platform};
+          background: rgba(102,214,203,0.12);
         }
 
         /* Platform chapters: four columns like the stream teams, one shared scope */
@@ -3226,6 +3228,15 @@ function S23k_TopologyE2E() {
           color: var(--z-text-tertiary);
           margin: 2px 0 8px;
         }
+        /* Builds: streams, platform, technology, enabling */
+        .tt-e2e-slide .tb1, .tt-e2e-slide .tb2, .tt-e2e-slide .tb3, .tt-e2e-slide .tb4 { transition: opacity 450ms ease, transform 450ms cubic-bezier(.2,.7,.3,1); }
+        .tt-e2e-slide:not([data-step]) :is(.tb1, .tb2, .tb3, .tb4),
+        .tt-e2e-slide[data-step="0"] :is(.tb1, .tb2, .tb3, .tb4),
+        .tt-e2e-slide[data-step="1"] :is(.tb2, .tb3, .tb4),
+        .tt-e2e-slide[data-step="2"] :is(.tb3, .tb4),
+        .tt-e2e-slide[data-step="3"] .tb4 { opacity: 0; transform: translateY(8px); }
+        @media print { .tt-e2e-slide :is(.tb1, .tb2, .tb3, .tb4) { opacity: 1 !important; transform: none !important; } }
+
         /* Right column — Enabling */
         .tt-e2e-slide .tte-enabling {
           background: ${TT_COLORS.enabling};
@@ -3258,13 +3269,12 @@ function S23k_TopologyE2E() {
 
         <div className="tte-stage">
           <div className="tte-main">
-            <div className="tte-cols">
+            <div className="tte-cols tb1">
               {streams.map((s, i) => (
                 <div key={i} className="tte-col">
                   <div className="tte-col-title">{s.label}</div>
                   <div className="tte-team" style={{'--tt-team-color': TT_COLORS.stream}}>
                     <span className="tte-team-shape">{s.team}</span>
-                    <span className="tte-team-sub">Stream-aligned</span>
                   </div>
                   <div className="tte-col-pills">
                     {s.items.map((it, ii) => (
@@ -3275,14 +3285,13 @@ function S23k_TopologyE2E() {
               ))}
             </div>
 
-            <div className="tte-band complicated">
+            <div className="tte-band complicated tb2">
               <div className="tte-band-title">Platform</div>
               <div className="tte-chapters">
                 {chapters.map((c, i) => (
                   <div key={i} className="tte-chapter">
                     <div className="tte-team" style={{'--tt-team-color': TT_COLORS.complicated}}>
                       <span className="tte-team-shape rect">{c}</span>
-                      <span className="tte-team-sub">Complicated subsystem</span>
                     </div>
                   </div>
                 ))}
@@ -3293,12 +3302,11 @@ function S23k_TopologyE2E() {
               </div>
             </div>
 
-            <div className="tte-band frontend">
+            <div className="tte-band frontend tb3">
               <div className="tte-band-title">Technology</div>
               <div className="tte-band-teams">
                 <div className="tte-team" style={{'--tt-team-color': TT_COLORS.platform}}>
                   <span className="tte-team-shape rect">Frontend Technology Chapter</span>
-                  <span className="tte-team-sub">Platform team</span>
                 </div>
               </div>
               <div className="tte-band-pills">
@@ -3307,7 +3315,7 @@ function S23k_TopologyE2E() {
             </div>
           </div>
 
-          <div className="tte-enabling">
+          <div className="tte-enabling tb4">
             <div className="tte-enabling-title">Principal<br/>Engineers<br/>Team</div>
             <div className="tte-enabling-sub">Enabling team</div>
           </div>
@@ -3344,14 +3352,14 @@ function S23i_Journey() {
       body: 'We expanded the team to 8–9 engineers, added a TV-focused mentorship program, split the work into Luna and Nova, created native bridge support, and added a team for tooling and shared infrastructure.',
     },
     {
-      m: 25, row: 1,
-      date: '2025',
+      m: 20, row: 1,
+      date: 'Early 2025',
       title: 'Stream-aligned organisation',
       body: 'We formed several stream-aligned teams, supported by several complicated subsystem teams and a platform team, creating a delivery model that could scale across products and devices.',
     },
     {
-      m: 35, row: 1,
-      date: '2026',
+      m: 32, row: 1,
+      date: 'Early 2026',
       title: 'Refining as we go',
       body: 'We kept refining the setup incrementally as new challenges showed up: domain teams owning features end to end, platform chapters keeping the depth on each ecosystem.',
     },
@@ -3382,7 +3390,7 @@ function S23i_Journey() {
         .journey-slide .jr-axis { position: absolute; left: 0; right: 0; top: 160px; height: 2px; background: var(--z-border-default); }
         .journey-slide .jr-fill { position: absolute; left: 0; top: 159px; height: 4px; width: 0; background: var(--z-accent-primary); border-radius: 2px; transition: width 1100ms cubic-bezier(.22,.8,.2,1); }
         .journey-slide .jr-tick { position: absolute; top: 161px; width: 1px; height: 10px; background: var(--z-text-tertiary); }
-        .journey-slide .jr-tick span { position: absolute; top: 18px; left: -2px; font: 700 11px/1 Compasse, sans-serif; letter-spacing: 0.16em; color: var(--z-text-primary); }
+        .journey-slide .jr-tick span { position: absolute; top: 18px; left: -2px; font: 700 13px/1 Compasse, sans-serif; letter-spacing: 0.16em; color: var(--z-text-primary); }
         .journey-slide .jr-dot { --on: 0; --now: 0; position: absolute; top: 161px; width: 0; height: 0; }
         .journey-slide .jr-dot i {
           position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; box-sizing: border-box;
@@ -3392,7 +3400,7 @@ function S23i_Journey() {
         .journey-slide .jr-dot span {
           position: absolute; left: -1px; bottom: 14px; padding: 0 0 8px 10px;
           border-left: 1px solid var(--z-text-tertiary);
-          font: 700 14px/1 Compasse, sans-serif; color: var(--z-text-secondary); white-space: nowrap;
+          font: 700 16px/1 Compasse, sans-serif; color: var(--z-text-secondary); white-space: nowrap;
           opacity: 0; transform: translateY(8px);
           transition: opacity 400ms ease 500ms, transform 400ms ease 500ms, color 300ms ease;
         }
@@ -3413,8 +3421,8 @@ function S23i_Journey() {
           font: 800 13px/1.3 Compasse, sans-serif; letter-spacing: 0.2em; text-transform: uppercase;
           color: var(--z-accent-primary); padding-top: 9px; border-top: 3px solid var(--z-accent-primary);
         }
-        .journey-slide .jr-ctitle { font: 800 32px/1.1 Compasse, sans-serif; letter-spacing: -0.015em; margin: 0 0 10px; color: var(--z-text-primary); text-wrap: balance; }
-        .journey-slide .jr-cbody { font: 400 20px/1.42 Compasse, sans-serif; color: var(--z-text-secondary); margin: 0; max-width: 780px; text-wrap: pretty; }
+        .journey-slide .jr-ctitle { font: 800 40px/1.1 Compasse, sans-serif; letter-spacing: -0.015em; margin: 0 0 10px; color: var(--z-text-primary); text-wrap: balance; }
+        .journey-slide .jr-cbody { font: 400 23px/1.42 Compasse, sans-serif; color: var(--z-text-secondary); margin: 0; max-width: 800px; text-wrap: pretty; }
 
         @media print {
           .journey-slide .jr-fill { width: ${pct(stages[N - 1].m)} !important; }
@@ -3500,7 +3508,7 @@ function S23h_TeamTopologies() {
     <div className="slide tt-slide" data-screen-label="07. Team Topologies">
       <style>{`
         .tt-slide .tt-title {
-          font: 700 42px/1.05 Compasse, sans-serif;
+          font: 800 42px/1.05 Compasse, sans-serif;
           color: var(--z-text-primary);
           letter-spacing: -0.015em;
           margin: 0;
@@ -3742,7 +3750,8 @@ function S23h_TeamTopologies() {
           margin-top: auto;
         }
       `}</style>
-      <div className="pad" style={{paddingTop: 44, paddingBottom: 90}}>
+      <div className="pad" style={{paddingTop: 32, paddingBottom: 90}}>
+        <div className="eyebrow accent" style={{marginBottom: 12}}>Migration · Organisation</div>
         <h2 className="tt-title">Team Topologies.</h2>
         <p className="tt-sub">Team Topologies offers a strategic framework for modern organisational design, helping software teams improve flow, clarity, and delivery.</p>
 
@@ -3763,6 +3772,7 @@ function S23h_TeamTopologies() {
           }}>
             <img
               src="assets/slides/team-topologies.jpg"
+              style={{filter: 'brightness(0.85)'}}
               alt="Team Topologies — book cover, 4 fundamental topologies, 3 core interaction modes"
               style={{maxHeight: 340, maxWidth: '100%', display: 'block', objectFit: 'contain'}}
             />
@@ -3865,7 +3875,7 @@ function S23g_TransformingOrg() {
     <div className="slide org-trans-slide" data-screen-label="07. Transforming the org">
       <style>{`
         .org-trans-slide .ot-title {
-          font: 700 42px/1.05 Compasse, sans-serif;
+          font: 800 42px/1.05 Compasse, sans-serif;
           color: var(--z-text-primary);
           letter-spacing: -0.015em;
           margin: 0;
@@ -3983,7 +3993,7 @@ function S23f_SmartIteration() {
     <div className="slide smart-iter-slide" data-screen-label="07. Smart iteration · QR-code login">
       <style>{`
         .smart-iter-slide .si-title {
-          font: 700 42px/1.05 Compasse, sans-serif;
+          font: 800 42px/1.05 Compasse, sans-serif;
           color: var(--z-text-primary);
           letter-spacing: -0.015em;
           margin: 0;
@@ -4027,7 +4037,8 @@ function S23f_SmartIteration() {
           margin-top: 16px;
         }
       `}</style>
-      <div className="pad" style={{paddingTop: 48, paddingBottom: 90}}>
+      <div className="pad" style={{paddingTop: 40, paddingBottom: 90}}>
+        <div className="eyebrow accent" style={{marginBottom: 12}}>Migration · Product</div>
         <h2 className="si-title">
           Some improvements we <em style={{color: 'var(--z-accent-primary)', fontStyle: 'italic'}}>couldn't resist</em>.
         </h2>
@@ -4127,14 +4138,15 @@ function S23e_BetaFeedback() {
           margin-top: 20px;
           display: grid;
           grid-template-columns: repeat(4, 1fr);
-          grid-auto-rows: 64px;
+          grid-auto-rows: 68px;
           grid-auto-flow: dense;
           gap: 10px;
         }
         .beta-feedback-slide .bf-tile {
-          padding: 10px 14px;
-          border-radius: 10px;
-          border: 1.5px solid transparent;
+          padding: 8px 14px;
+          border-radius: 6px;
+          border: 0;
+          border-left: 4px solid transparent;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -4143,26 +4155,26 @@ function S23e_BetaFeedback() {
           text-wrap: pretty;
         }
         .beta-feedback-slide .bf-tile.s { grid-column: span 1; grid-row: span 1;
-          font: 500 13px/1.3 Compasse, sans-serif; }
+          font: 600 15px/1.22 Compasse, sans-serif; padding: 6px 12px; }
         .beta-feedback-slide .bf-tile.m { grid-column: span 1; grid-row: span 2;
-          font: 500 15px/1.35 Compasse, sans-serif; }
+          font: 600 17px/1.3 Compasse, sans-serif; }
         .beta-feedback-slide .bf-tile.l { grid-column: span 2; grid-row: span 1;
-          font: 600 16px/1.3 Compasse, sans-serif; }
+          font: 700 18px/1.25 Compasse, sans-serif; }
 
-        .beta-feedback-slide .bf-tile.positive { border-color: rgba(63,185,80,0.42); background: rgba(63,185,80,0.06); }
-        .beta-feedback-slide .bf-tile.neutral  { border-color: rgba(232,168,42,0.50); background: rgba(232,168,42,0.07); }
-        .beta-feedback-slide .bf-tile.negative { border-color: rgba(248,81,73,0.42); background: rgba(248,81,73,0.06); }
+        .beta-feedback-slide .bf-tile.positive { border-left-color: var(--z-accent-green); background: rgba(63,185,80,0.14); }
+        .beta-feedback-slide .bf-tile.neutral  { border-left-color: #E8A82A; background: rgba(232,168,42,0.14); }
+        .beta-feedback-slide .bf-tile.negative { border-left-color: var(--z-accent-red); background: rgba(248,81,73,0.14); }
       `}</style>
-      <div className="pad" style={{paddingTop: 36, paddingBottom: 96}}>
+      <div className="pad" style={{paddingTop: 32, paddingBottom: 96}}>
         <div className="bf-head">
           <div>
+            <div className="eyebrow accent" style={{marginBottom: 10}}>Migration · Product · Beta</div>
             <h2 className="bf-title">Beta users share their experiences.</h2>
             <div className="bf-stat">
               <span style={{color: 'var(--z-accent-green)'}}>69.4% same or better</span>
               <span style={{color: 'var(--z-text-secondary)', fontWeight: 700, margin: '0 8px'}}>vs</span>
               <span style={{color: 'var(--z-accent-red)'}}>30.6% worse</span>
             </div>
-            <p className="bf-sub">Representative beta feedback grouped into positive, neutral, and negative themes.</p>
           </div>
           <div className="bf-legend">
             <Pill color="var(--z-accent-green)" bg="rgba(63,185,80,0.05)" label="Positive" />
@@ -4277,7 +4289,7 @@ function S23b_Ownership() {
     <div className="slide ownership-slide" data-screen-label="02. End-to-end ownership">
       <style>{`
         .ownership-slide .own-title {
-          font: 700 36px/1.05 Compasse, sans-serif;
+          font: 800 36px/1.05 Compasse, sans-serif;
           color: var(--z-text-primary);
           letter-spacing: -0.015em;
           margin: 8px 0 0;
@@ -4425,36 +4437,36 @@ function S23b_Ownership() {
 
         .ownership-slide .own-callout {
           position: absolute;
-          left: 56px; right: 56px;
+          left: 96px; right: 96px;
           bottom: 100px;
           padding: 14px 18px;
-          background: rgba(0,184,212,0.10);
-          border: 1px solid rgba(0,184,212,0.30);
+          background: var(--z-accent-primary);
           border-radius: 4px;
           display: flex; align-items: center; gap: 16px;
         }
         .ownership-slide .own-callout-icon {
           width: 36px; height: 36px;
           border-radius: 50%;
-          border: 2px solid var(--z-accent-teal);
+          border: 2px solid rgba(26,26,26,0.85);
           display: inline-flex;
           align-items: center; justify-content: center;
           flex-shrink: 0;
-          color: var(--z-accent-teal);
+          color: rgba(26,26,26,0.85);
         }
         .ownership-slide .own-callout-text {
-          font: 600 16px/1.35 Compasse, sans-serif;
-          color: var(--z-text-primary);
+          font: 600 17px/1.35 Compasse, sans-serif;
+          color: var(--z-text-inverse);
         }
         .ownership-slide .own-callout-text em {
           font-style: italic;
-          color: var(--z-accent-teal);
+          font-weight: 800;
+          color: var(--z-text-inverse);
         }
       `}</style>
       <div className="pad" style={{paddingTop: 40, paddingBottom: 200, display: 'flex', flexDirection: 'column', height: '100%', boxSizing: 'border-box'}}>
         <div>
           <div className="eyebrow accent">Organisation</div>
-          <h2 className="own-title">End-to-End <em style={{color: 'var(--z-accent-teal)', fontStyle: 'italic'}}>Ownership</em>.</h2>
+          <h2 className="own-title">End-to-End <em style={{color: 'var(--z-accent-primary)', fontStyle: 'italic'}}>Ownership</em>.</h2>
           <p className="own-sub">Move from platform-based feature ownership to clear ownership in end-to-end teams.</p>
         </div>
 
@@ -4566,8 +4578,8 @@ function S24_VegaWeb() {
 function S28_Verdict() {
   const stats = [
     { num: '~1y', color: 'var(--z-accent-green)', label: 'in production with crash rates and performance comparable to native' },
-    { num: '0', color: 'var(--z-accent-blue, #4493F8)', label: 'major incidents during rollout' },
-    { num: '0', color: 'var(--z-accent-blue, #4493F8)', label: 'capabilities we couldn\u2019t deliver' },
+    { num: '0', color: 'var(--z-text-primary)', label: 'major incidents during rollout' },
+    { num: '0', color: 'var(--z-text-primary)', label: 'capabilities we couldn\u2019t deliver' },
     { num: '+25%', color: 'var(--z-accent-green)', label: 'delivered outcomes\nQ1 2026 vs. Q4 2025' },
   ];
   return (
@@ -4891,7 +4903,7 @@ function S33_Roadmap() {
           transition: clip-path 1100ms cubic-bezier(.22,.8,.2,1);
         }
         .roadmap-slide .rm-tick { position: absolute; top: 161px; width: 1px; height: 10px; background: var(--z-text-tertiary); }
-        .roadmap-slide .rm-tick span { position: absolute; top: 18px; left: -2px; font: 700 11px/1 Compasse, sans-serif; letter-spacing: 0.16em; color: var(--z-text-primary); }
+        .roadmap-slide .rm-tick span { position: absolute; top: 18px; left: -2px; font: 700 13px/1 Compasse, sans-serif; letter-spacing: 0.16em; color: var(--z-text-primary); }
         .roadmap-slide .rm-dot { --on: 0; --now: 0; position: absolute; top: 161px; width: 0; height: 0; }
         .roadmap-slide .rm-dot i {
           position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; box-sizing: border-box;
@@ -4904,7 +4916,7 @@ function S33_Roadmap() {
         .roadmap-slide .rm-dot span {
           position: absolute; left: -1px; bottom: 16px; padding: 0 0 8px 10px;
           border-left: 2px solid color-mix(in srgb, var(--c) calc(var(--on) * 100%), var(--z-text-tertiary));
-          font: 800 15px/1 Compasse, sans-serif; white-space: nowrap;
+          font: 800 17px/1 Compasse, sans-serif; white-space: nowrap;
           color: color-mix(in srgb, var(--c) calc(var(--now) * 100%), var(--z-text-primary));
           opacity: var(--on); transform: translateY(calc((1 - var(--on)) * 8px));
           transition: opacity 400ms ease 500ms, transform 400ms ease 500ms, color 300ms ease;
@@ -4930,7 +4942,7 @@ function S33_Roadmap() {
           color: var(--z-text-inverse, #1a1a1a); background: var(--c);
         }
         .roadmap-slide .rm-ctitle { font: 800 44px/1.05 Compasse, sans-serif; letter-spacing: -0.02em; margin: 0 0 10px; color: var(--c); }
-        .roadmap-slide .rm-cbody { font: 400 22px/1.42 Compasse, sans-serif; color: var(--z-text-secondary); margin: 0; max-width: 760px; }
+        .roadmap-slide .rm-cbody { font: 400 24px/1.42 Compasse, sans-serif; color: var(--z-text-secondary); margin: 0; max-width: 760px; }
 
         @media print {
           .roadmap-slide .rm-fill { clip-path: inset(0 ${100 - (stages[N - 1].m / SPAN) * 100}% 0 0) !important; }

@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/) loosely â
 
 ## [Unreleased]
 
+### Changed
+- Headlines on the older content slides use the same heavy weight as the rest of the deck.
+- "Platform-centric development" and "End-to-End Ownership": orange headline accents and filled orange takeaway banners at content width.
+- Eyebrow labels added on the QR-login, beta feedback and Team Topologies slides.
+- "Beta users share their experiences": filled cards with a coloured stripe and larger text; the subtitle is gone.
+- "As of today" org slide: larger team names and chips, no team-type sub-labels, and four builds (domain teams, platform chapters, technology, Principal Engineers).
+- "The bet paid off": the zeros are white.
+- "The journey": stream-aligned organisation sits at early 2025 and refining at early 2026; larger labels on both timelines.
+- Closing line: "and teams that can move across all of them".
+- Left margins on four slides aligned to the deck's 96 px; bright screenshots on two slides dimmed; the build-time overrides slide clears the footer.
+
 ## [1.1.0] â€” 2026-12-04
 
 ### Added
